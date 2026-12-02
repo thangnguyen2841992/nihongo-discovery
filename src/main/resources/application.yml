@@ -7,6 +7,13 @@ spring:
     name: discovery-server
 
 eureka:
+  # Trả registry mới cho client sau vài giây thay vì 30s, và gỡ instance chết nhanh.
+  server:
+    use-read-only-response-cache: false
+    response-cache-update-interval-ms: ${EUREKA_RESPONSE_CACHE_MS:3000}
+    eviction-interval-timer-in-ms: ${EUREKA_EVICTION_INTERVAL_MS:5000}
+    # Self-preservation giữ instance chết khi mất nhiều heartbeat; tắt ở local để restart nhanh.
+    enable-self-preservation: ${EUREKA_SELF_PRESERVATION:false}
   client:
     register-with-eureka: false
     fetch-registry: false
